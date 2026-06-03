@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VoiceNaija | Afrifuturist AI Voice</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Hanken+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                "primary": "#75ff9e",
+                "surface-container-low": "#1b1b23",
+                "surface-container": "#1f1f28",
+                "surface-container-high": "#292932",
+                "on-primary": "#003918",
+                "outline-variant": "#3b4a3d",
+                "inverse-primary": "#006d35",
+                "secondary-fixed": "#ffe16d",
+                "surface-container-lowest": "#0d0d16",
+                "surface-variant": "#34343d",
+                "surface-tint": "#00e475",
+                "on-primary-fixed": "#00210b",
+                "secondary": "#fff9ef",
+                "on-surface": "#e4e1ed",
+                "on-surface-variant": "#bacbb9",
+                "on-secondary": "#3a3000",
+                "primary-container": "#00e676",
+                "primary-fixed-dim": "#00e475",
+                "secondary-container": "#ffdb3c",
+                "outline": "#859585",
+                "on-background": "#e4e1ed",
+                "on-primary-container": "#00612e",
+                "surface-dim": "#13131b",
+                "surface-container-highest": "#34343d",
+                "background": "#080810",
+                "surface": "#13131b"
+              },
+              "fontFamily": {
+                "body-lg": ["Hanken Grotesk"],
+                "headline-md": ["Sora"],
+                "display-lg": ["Sora"],
+                "body-md": ["Hanken Grotesk"],
+                "display-lg-mobile": ["Sora"],
+                "label-caps": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "500"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        @keyframes ripple {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            100% { transform: scale(2.8); opacity: 0; }
+        }
+        .ripple-circle {
+            animation: ripple 3s infinite cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .ripple-circle:nth-child(1) { animation-delay: 0s; }
+        .ripple-circle:nth-child(2) { animation-delay: 1s; }
+        .ripple-circle:nth-child(3) { animation-delay: 2s; }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+        .ambient-float { animation: drift 20s infinite ease-in-out; }
+        .ambient-float-alt { animation: drift 25s infinite ease-in-out reverse; }
+        .ambient-glow { filter: blur(80px); z-index: -1; }
+
+        body {
+            background-color: #080810;
+            overflow-x: hidden;
+            color: #e4e1ed;
+        }
+        .glass-card {
+            background: rgba(26, 26, 46, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .mic-gradient {
+            background: linear-gradient(135deg, #00e676 0%, #FFD700 100%);
+        }
+        @keyframes typing {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        .dot {
+            animation: typing 1.4s infinite ease-in-out both;
+        }
+        .dot:nth-child(1) { animation-delay: 0s; }
+        .dot:nth-child(2) { animation-delay: 0.2s; }
+        .dot:nth-child(3) { animation-delay: 0.4s; }
+    </style>
+</head>
+<body class="font-body-md text-body-md min-h-screen flex flex-col">
+<div class="fixed top-[-10%] right-[-20%] w-[300px] h-[300px] bg-primary/20 rounded-full ambient-glow ambient-float"></div>
+<div class="fixed bottom-[10%] left-[-20%] w-[400px] h-[400px] bg-secondary-container/10 rounded-full ambient-glow ambient-float-alt"></div>
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-5 py-2 bg-background/80 backdrop-blur-xl">
+  <button class="material-symbols-outlined text-primary p-2">menu</button>
+  <span class="font-bold text-2xl text-primary tracking-tighter">🎙️ VoiceNaija</span>
+  <div class="w-10 h-10 rounded-full overflow-hidden border border-primary/20 bg-surface-container"></div>
+</header>
+<main class="flex-grow pt-24 pb-32 px-5 flex flex-col items-center">
+  <div class="w-full max-w-xs glass-card rounded-full p-1 flex justify-between mb-12">
+    <button class="flex-1 py-2 px-4 rounded-full font-mono text-xs text-on-primary-container bg-primary-container shadow-[0_0_10px_rgba(0,230,118,0.3)] transition-all duration-300" onclick="selectLang(this)">Yoruba</button>
+    <button class="flex-1 py-2 px-4 rounded-full font-mono text-xs text-on-surface-variant hover:text-primary transition-all duration-300" onclick="selectLang(this)">Hausa</button>
+    <button class="flex-1 py-2 px-4 rounded-full font-mono text-xs text-on-surface-variant hover:text-primary transition-all duration-300" onclick="selectLang(this)">English</button>
+  </div>
+  <div class="relative flex-grow flex items-center justify-center py-20">
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+      <div class="ripple-circle absolute w-40 h-40 border-2 border-primary/40 rounded-full"></div>
+      <div class="ripple-circle absolute w-40 h-40 border-2 border-secondary-container/30 rounded-full"></div>
+      <div class="ripple-circle absolute w-40 h-40 border-2 border-primary/20 rounded-full"></div>
+    </div>
+    <button class="relative z-10 w-32 h-32 rounded-full mic-gradient shadow-[0_0_40px_rgba(0,230,118,0.4)] flex items-center justify-center active:scale-90 transition-all duration-300" id="micBtn" onclick="toggleMic()">
+      <span class="material-symbols-outlined text-5xl" style="color:#13131b; font-variation-settings:'FILL' 1;">mic</span>
+    </button>
+  </div>
+  <section class="w-full glass-card rounded-xl p-6 mt-auto">
+    <div class="flex items-center gap-3 mb-4 opacity-60">
+      <span class="material-symbols-outlined text-sm">record_voice_over</span>
+      <p class="font-mono text-xs uppercase tracking-widest">Live Transcript</p>
+    </div>
+    <div class="space-y-4" id="transcriptBox">
+      <p class="text-on-surface-variant text-sm">Your conversation will appear here...</p>
+    </div>
+    <div class="mt-6 flex gap-1.5 items-center justify-center" id="dots">
+      <div class="dot w-2 h-2 bg-primary rounded-full"></div>
+      <div class="dot w-2 h-2 bg-primary/60 rounded-full"></div>
+      <div class="dot w-2 h-2 bg-primary/30 rounded-full"></div>
+    </div>
+  </section>
+</main>
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-5 pb-6 pt-2 bg-surface-container-lowest/60 backdrop-blur-2xl border-t border-white/10 rounded-t-xl">
+  <a class="flex flex-col items-center bg-primary-container text-on-primary-container rounded-full p-3 shadow-[0_0_15px_rgba(0,230,118,0.4)]" href="#">
+    <span class="material-symbols-outlined">mic_none</span>
+  </a>
+  <a class="flex flex-col items-center text-on-surface-variant p-3 hover:text-primary" href="#">
+    <span class="material-symbols-outlined">history</span>
+  </a>
+  <a class="flex flex-col items-center text-on-surface-variant p-3 hover:text-primary" href="#">
+    <span class="material-symbols-outlined">translate</span>
+  </a>
+  <a class="flex flex-col items-center text-on-surface-variant p-3 hover:text-primary" href="#">
+    <span class="material-symbols-outlined">settings</span>
+  </a>
+</nav>
+<script>
+  const SERVER = "http://localhost:5000";
+  let pc = null;
+  let active = false;
+
+  function selectLang(btn) {
+    const buttons = btn.parentElement.querySelectorAll('button');
+    buttons.forEach(b => {
+      b.classList.remove('bg-primary-container','text-on-primary-container','shadow-[0_0_10px_rgba(0,230,118,0.3)]');
+      b.classList.add('text-on-surface-variant');
+    });
+    btn.classList.add('bg-primary-container','text-on-primary-container','shadow-[0_0_10px_rgba(0,230,118,0.3)]');
+    btn.classList.remove('text-on-surface-variant');
+  }
+
+  async function toggleMic() {
+    if (!active) await startCall();
+    else endCall();
+  }
+
+  async function startCall() {
+    try {
+      addTranscript('system', 'Connecting...');
+      const sessionRes = await fetch(`${SERVER}/session`, { method: 'POST' });
+      const session = await sessionRes.json();
+      const iceServers = session.ice_config?.iceServers || [];
+      pc = new RTCPeerConnection({ iceServers });
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream.getTracks().forEach(track => pc.addTrack(track, stream));
+      pc.ontrack = (e) => {
+        const audio = new Audio();
+        audio.srcObject = e.streams[0];
+        audio.play();
+        addTranscript('VoiceNaija', 'Speaking...');
+      };
+      const offer = await pc.createOffer();
+      await pc.setLocalDescription(offer);
+      const offerRes = await fetch(`${SERVER}/offer`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ session_id: session.session_id, sdp: offer.sdp, type: offer.type })
+      });
+      const answer = await offerRes.json();
+      await pc.setRemoteDescription(new RTCSessionDescription({ sdp: answer.sdp, type: answer.type }));
+      active = true;
+      document.getElementById('micBtn').style.background = 'linear-gradient(135deg, #ff1744 0%, #c62828 100%)';
+      addTranscript('system', 'Connected! Speak now...');
+    } catch (err) {
+      addTranscript('system', 'Error: ' + err.message);
+    }
+  }
+
+  function endCall() {
+    if (pc) { pc.close(); pc = null; }
+    active = false;
+    document.getElementById('micBtn').style.background = 'linear-gradient(135deg, #00e676 0%, #FFD700 100%)';
+    addTranscript('system', 'Call ended.');
+  }
+
+  function addTranscript(speaker, text) {
+    const box = document.getElementById('transcriptBox');
+    const entry = document.createElement('div');
+    entry.innerHTML = `<span class="text-primary text-sm font-medium">${speaker}</span><p class="text-on-surface mt-1">${text}</p>`;
+    box.appendChild(entry);
+    box.scrollTop = box.scrollHeight;
+  }
+</script>
+</body></html>
