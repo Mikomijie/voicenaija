@@ -184,18 +184,60 @@
   async function startCall() {
     try {
       addTranscript('system', 'Connecting...');
+      
+      // Step 1 - Create session
+      addTranscript('system', 'Step 1: Creating session...');
       const sessionRes = await fetch(`${SERVER}/session`, { method: 'POST' });
       const session = await sessionRes.json();
+      addTranscript('system', 'Session ID: ' + session.session_id);
+
+      // Step 2 - Setup peer connection
+      addTranscript('system', 'Step 2: Setting up peer connection...');
       const iceServers = session.ice_config?.iceServers || [];
-      pc = new RTCPeerConnection({ iceServers });
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      addTranscript('system', 'ICE servers: ' + iceServers.length + ' found');
+     pc = new RTCPeerConnection({ 
+    iceServers,
+    iceTransportPolicy: 'relay'
+});
+
+      // Step 3 - Get microphone
+      addTranscript('system', 'Step 3: Requesting microphone...');
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        addTranscript('system', 'Microphone: granted ✓');
+      } catch (micErr) {
+        addTranscript('system', 'Microphone ERROR: ' + micErr.message);
+        return;
+      }
+
       stream.getTracks().forEach(track => pc.addTrack(track, stream));
+
+      // Step 4 - Handle incoming audio
       pc.ontrack = (e) => {
-        const audio = new Audio();
+        addTranscript('system', 'Step 5: Audio track received!');
+        let audio = document.getElementById('remoteAudio');
+        if (!audio) {
+            audio = document.createElement('audio');
+            audio.id = 'remoteAudio';
+            audio.autoplay = true;
+            audio.controls = true;
+            document.body.appendChild(audio);
+        }
         audio.srcObject = e.streams[0];
-        audio.play();
+        audio.play()
+          .then(() => addTranscript('system', 'Audio playing ✓'))
+          .catch(err => addTranscript('system', 'Audio play ERROR: ' + err.message));
         addTranscript('VoiceNaija', 'Speaking...');
       };
+
+      // Step 5 - ICE connection state
+      pc.oniceconnectionstatechange = () => {
+        addTranscript('system', 'ICE state: ' + pc.iceConnectionState);
+      };
+
+      // Step 6 - Create and send offer
+      addTranscript('system', 'Step 4: Creating SDP offer...');
       const offer = await pc.createOffer();
       await pc.setLocalDescription(offer);
       const offerRes = await fetch(`${SERVER}/offer`, {
@@ -204,12 +246,14 @@
         body: JSON.stringify({ session_id: session.session_id, sdp: offer.sdp, type: offer.type })
       });
       const answer = await offerRes.json();
+      addTranscript('system', 'SDP answer received ✓');
       await pc.setRemoteDescription(new RTCSessionDescription({ sdp: answer.sdp, type: answer.type }));
+      
       active = true;
       document.getElementById('micBtn').style.background = 'linear-gradient(135deg, #ff1744 0%, #c62828 100%)';
       addTranscript('system', 'Connected! Speak now...');
     } catch (err) {
-      addTranscript('system', 'Error: ' + err.message);
+      addTranscript('system', 'FATAL ERROR: ' + err.message);
     }
   }
 
