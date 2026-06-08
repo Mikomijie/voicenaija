@@ -1,5 +1,8 @@
 import os
 import requests
+from dotenv import load_dotenv
+
+load_dotenv()
 
 API_KEY = os.environ["AETHEX_API_KEY"]
 BASE_URL = "https://api.aethexai.com/api/v1"

@@ -1,6 +1,9 @@
 import os
 import requests
 from flask import Flask, jsonify, request, send_from_directory
+from dotenv import load_dotenv
+
+load_dotenv()
 
 API_KEY = os.environ["AETHEX_API_KEY"]
 AGENT_ID = os.environ["AGENT_ID"]
